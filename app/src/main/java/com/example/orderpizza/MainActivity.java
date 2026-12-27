@@ -50,6 +50,7 @@ public class MainActivity extends AppCompatActivity {
                     size = "משפחתית";
                 }
 
+
                 int crustId = rgCrust.getCheckedRadioButtonId();
 
                 if (crustId == -1) {
@@ -64,11 +65,25 @@ public class MainActivity extends AppCompatActivity {
                     crust = "עבה";
                 }
 
+                int price = 0;
+                if (size.equals("קטנה")) {
+                    price = 30;
+                } else if (size.equals("בינונית")) {
+                    price = 45;
+                } else {
+                    price = 60;
+                }
+
+                if (crust.equals("עבה")) {
+                    price = price + 10;
+                }
+
                 Toast.makeText(MainActivity.this, "נבחר: " + size + ", " + crust, Toast.LENGTH_SHORT).show();
 
+                final int finalPrice = price;
                 AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
                 builder.setTitle("אישור הזמנה");
-                builder.setMessage("להזמין פיצה " + size + " עם בצק " + crust + "?");
+                builder.setMessage("להזמין פיצה " + size + " עם בצק " + crust + "?\nלתשלום: " + price + " ₪");
 
                 builder.setPositiveButton("אשר", new DialogInterface.OnClickListener() {
                     @Override
@@ -78,7 +93,31 @@ public class MainActivity extends AppCompatActivity {
                         Intent intent = new Intent(MainActivity.this, SummaryActivity.class);
                         intent.putExtra("size", size);
                         intent.putExtra("crust", crust);
+                        intent.putExtra("price", finalPrice);
                         startActivity(intent);
+                    }
+                });
+
+                Button btnClear = findViewById(R.id.btnClear);
+                btnClear.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
+                        builder.setTitle("אישור ניקוי");
+                        builder.setMessage("לנקות את כל הבחירות?");
+
+                        builder.setPositiveButton("כן", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                rgSize.check(R.id.rbMedium);
+                                rgCrust.clearCheck();
+                                Toast.makeText(MainActivity.this, "הבחירות נוקו", Toast.LENGTH_SHORT).show();
+                            }
+                        });
+
+                        builder.setNegativeButton("לא", null);
+
+                        builder.show();
                     }
                 });
 

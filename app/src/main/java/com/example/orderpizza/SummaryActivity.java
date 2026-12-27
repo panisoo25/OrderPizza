@@ -30,7 +30,7 @@ public class SummaryActivity extends AppCompatActivity {
         btnBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                finish(); // This closes SummaryActivity and reveals MainActivity underneath
+                finish();
             }
         });
 
@@ -39,7 +39,22 @@ public class SummaryActivity extends AppCompatActivity {
         String size = getIntent().getStringExtra("size");
         String crust = getIntent().getStringExtra("crust");
 
-        tvSummary.setText("ההזמנה שלך: פיצה " + size + ", " + crust);
+        tvSummary.setText("ההזמנה שלך: פיצה " + size + ", בצק" + crust);
+
+        TextView tvPrice = findViewById(R.id.tvPrice);
+        int price = getIntent().getIntExtra("price", 0);
+        tvPrice.setText("לתשלום: " + price + " ₪");
+
+        Button btnPay = findViewById(R.id.btnPay);
+        btnPay.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(SummaryActivity.this, PaymentActivity.class);
+                intent.putExtra("size", size);
+                intent.putExtra("crust", crust);
+                startActivity(intent);
+            }
+        });
 
 
     }

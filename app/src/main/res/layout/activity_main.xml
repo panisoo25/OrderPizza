@@ -12,7 +12,7 @@
         android:id="@+id/tvTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="CP - CHEESE PIZZA!"
+        android:text="ChP - CHEESE PIZZA!"
         android:textSize="28sp"
         android:gravity="center"
 
@@ -30,7 +30,7 @@
         android:id="@+id/rgSize"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientatiביon="vertical">
 
         <RadioButton
             android:id="@+id/rbSmall"
@@ -51,6 +51,15 @@
             android:text="משפחתית" />
 
     </RadioGroup>
+
+
+    <TextView
+        android:id="@+id/tvSizeLabel2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="בחרו עובי:"
+        android:textSize="18sp" />
 
 
     <RadioGroup
@@ -81,4 +90,12 @@
         android:textSize="28sp"
         android:gravity="center"
         />
+
+    <Button
+        android:id="@+id/btnClear"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="ניקוי"
+        android:textSize="24sp"
+        android:gravity="center" />
 </LinearLayout>
